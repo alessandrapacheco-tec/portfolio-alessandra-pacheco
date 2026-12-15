@@ -36,19 +36,22 @@ nav a.l:hover{color:var(--ink)}
 #menuBtn{display:none}
 @media(max-width:860px){nav a.l{display:none}#menuBtn{display:block}nav.open{flex-wrap:wrap;height:auto;padding:10px 0}nav.open a.l{display:block;width:100%}}
 .hero{background:var(--hero);color:var(--herotx);padding:130px 0 80px;position:relative;overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 @media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(32px,5.4vw,56px);letter-spacing:-.02em}
 .hero p.sub{color:#b8c7dc;max-width:56ch;margin:18px 0 26px}
 .hero .name{font:600 18px Sora,sans-serif;color:var(--teal);margin-bottom:14px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.sec{color:#fff}
-.photo{width:170px;height:170px;border-radius:50%;border:3px solid var(--teal);background:#12315a;display:grid;place-items:center;font:700 48px Sora;color:#7fe3d8;overflow:hidden;cursor:pointer;margin:0 0 12px}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photoNote{font-size:13px;color:#9db0c8;margin:0 0 18px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .facts span{border:1px solid #2a4670;border-radius:999px;padding:6px 14px;font-size:14px;color:#cfe0f5}
-#net{width:100%;height:auto;max-width:420px;justify-self:center}
+.portrait{margin:0;justify-self:center;width:100%;max-width:540px;display:flex;align-items:center;gap:20px}
+#net{flex:1 1 0;min-width:0;height:auto}
+.pimg{position:relative;flex:0 0 40%;border-radius:20px;padding:5px;background:linear-gradient(145deg,#14b8a6,#1f6feb);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.pimg img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:15px;background:#12315a}
+.pimg figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(8,20,38,.84);backdrop-filter:blur(6px);border:1px solid #2a4670;border-radius:12px;padding:7px 11px;font-size:12.5px;line-height:1.3;color:#cfe0f5}
+.pimg figcaption b{display:block;font:700 14px Sora,sans-serif;color:#fff}
+@media(max-width:860px){.portrait{order:-1;flex-direction:column-reverse;max-width:320px;gap:24px}#net{flex:none;width:100%}.pimg{flex:none;width:200px}.hero{padding-top:110px}}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(11,31,58,.07)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
@@ -111,15 +114,13 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px;border-top:1px solid
 <main>
 <section class="hero" id="home"><div class="wrap grid">
 <div>
-<div class="photo" id="photo" role="button" tabindex="0" aria-label="Inserir fotografia">AP</div>
-<p class="photoNote">Clique no círculo para testar sua foto (ela fica só no seu navegador).</p>
 <div class="name">Alessandra Pacheco</div>
 <h1>Conectando tecnologia, pessoas e processos para transformar operações em resultados.</h1>
 <p class="sub">Profissional de Tecnologia da Informação com experiência em gestão de operações, sistemas corporativos, governança, processos e liderança de equipes.</p>
 <div class="ctas"><a class="btn" href="#experiencia">Conheça minha trajetória</a><a class="btn sec" href="#" data-cv>Baixar currículo</a><a class="btn sec" href="#contato">Entrar em contato</a></div>
 <div class="facts"><span>Cerca de 10 anos em TI</span><span>Tecnóloga em Análise e Desenvolvimento de Sistemas</span><span>Pós-graduada em Gestão de TI</span></div>
 </div>
-<svg id="net" viewBox="0 0 400 360" role="img" aria-label="Diagrama: tecnologia, pessoas e processos conectados por uma operação de TI">
+<figure class="portrait"><svg id="net" viewBox="0 0 400 360" role="img" aria-label="Diagrama: tecnologia, pessoas e processos conectados por uma operação de TI">
 <g stroke="#2a4670" stroke-width="2" fill="none"><path d="M200 70 L80 270 L320 270 Z"/></g>
 <g id="pulse" stroke="#14b8a6" stroke-width="3" fill="none" stroke-dasharray="14 10"><path d="M200 70 L80 270 L320 270 Z"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="3s" repeatCount="indefinite"/></path></g>
 <g font-family="Sora" font-size="15" fill="#fff" text-anchor="middle">
@@ -127,6 +128,7 @@ footer{padding:28px 0 90px;color:var(--mute);font-size:14px;border-top:1px solid
 <circle cx="80" cy="270" r="40" fill="#14b8a6"/><text x="80" y="275" fill="#042b27">Pessoas</text>
 <circle cx="320" cy="270" r="40" fill="#12315a" stroke="#14b8a6" stroke-width="2"/><text x="320" y="275">Processos</text>
 <text x="200" y="215" fill="#7fe3d8" font-size="13">Operação de TI</text></g></svg>
+<div class="pimg"><img src="alessandra-pacheco-foto.webp" alt="Fotografia profissional de Alessandra Pacheco" fetchpriority="high" decoding="async"><figcaption><b>Alessandra Pacheco</b>Tecnologia da Informação</figcaption></div></figure>
 </div></section>
 
 <section id="sobre"><div class="wrap rv">
@@ -220,10 +222,6 @@ try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
 $("#theme").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}};
 $("#menuBtn").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)};
 document.querySelectorAll("nav a.l").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
-/* foto */
-const pick=document.createElement("input");pick.type="file";pick.accept="image/*";
-$("#photo").onclick=()=>pick.click();$("#photo").onkeydown=e=>{if(e.key==="Enter"||e.key===" ")pick.click()};
-pick.onchange=()=>{const f=pick.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#photo").innerHTML="";const i=new Image();i.src=r.result;i.alt="Fotografia de Alessandra Pacheco";$("#photo").append(i)};r.readAsDataURL(f)};
 /* timeline */
 const tl=$("#tlist");
 EXP.forEach((x,i)=>{const b=document.createElement("button");b.role="tab";b.innerHTML=x.c+"<small>"+x.p+"</small>";b.onclick=()=>showExp(i);tl.append(b)});
